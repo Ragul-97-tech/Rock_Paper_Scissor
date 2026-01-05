@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-Paper-Scissors-Lizard-Spock</title>
+    <script src="JS/RockPaperScissor.js" defer></script>
+    <link rel="stylesheet" href="CSS/RockPaperScissor.css">
+</head>
+
+<body>
+    <div class="holder">
+        <h1>Rock-Paper-Scissors-Lizard-Spock</h1>
+        <div class="mode-buttons">
+            <button id="mode-computer">Player vs Computer</button>
+            <button id="mode-player">Player 1 vs Player 2</button>
+        </div>
+
+        <!-- Score Board -->
+        <div id="playersScoreBoard"></div>
+
+        <div class="difficulty-buttons">
+            <button id="easy">Easy</button>
+            <button id="medium">Medium</button>
+            <button id="hard">Hard</button>
+        </div>
+
+        <!-- Pentagon Buttons -->
+        <div class="buttons-container">
+            <img src="IMG/bg-pentagon.svg" alt="Pentagon">
+            <button class="rock" data-choice="rock"><img src="IMG/icon-rock.svg" alt="Rock"></button>
+            <button class="paper" data-choice="paper"><img src="IMG/icon-paper.svg" alt="Paper"></button>
+            <button class="scissors" data-choice="scissors"><img src="IMG/icon-scissors.svg" alt="Scissors"></button>
+            <button class="lizard" data-choice="lizard"><img src="IMG/icon-lizard.svg" alt="Lizard"></button>
+            <button class="spock" data-choice="spock"><img src="IMG/icon-spock.svg" alt="Spock"></button>
+        </div>
+
+        <button class="restartBtn" id="restartBtn">Restart Game</button>
+
+        <!-- Result Display -->
+        <div class="result" id="result">Make your move!</div>
+        <div class="chosen-display" id="chosenDisplay"></div>
+
+        <!-- Pop Up -->
+        <div id="popup" class="popup hidden">
+            <div id="popupMessage"></div>
+            <button class="restartBtn" id="replayBtn">Play Again</button>
+        </div>
+
+
+        <!-- Rules -->
+        <button class="rules-toggle" onclick="document.getElementById('rulesBox').style.display =
+   document.getElementById('rulesBox').style.display === 'none' ? 'block' : 'none';">
+            RULES
+        </button>
+        <div class="rules-box" id="rulesBox">
+            <img src="IMG/image-rules-bonus.svg" alt="Rules to play">
+            <p style="text-align: start;"><strong style="color: #fdf0d5;">Rules:</strong></p>
+            <ul>
+                <li>Rock beats Scissors & Lizard</li>
+                <li>Paper beats Rock & Spock</li>
+                <li>Scissors beats Paper & Lizard</li>
+                <li>Lizard beats Spock & Paper</li>
+                <li>Spock beats Rock & Scissors</li>
+            </ul>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+</body>
+
+</html>
